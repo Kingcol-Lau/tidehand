@@ -30,8 +30,8 @@ export function poseCover(game) {
   game.player.energy = 2;
   game.countered = true;
   game.floaters = [
-    { text: '-17', x: 370, y: 295, life: 1.4, age: 0.3, delay: 0, color: '#ffe66d', big: true },
-    { text: 'COUNTERED!', x: 505, y: 392, life: 1.6, age: 0.3, delay: 0, color: '#7CFC98', big: true },
+    { text: '-17', x: 398, y: 242, life: 1.4, age: 0.3, delay: 0, color: '#ffe66d', big: true },
+    { text: 'COUNTERED!', x: 612, y: 388, life: 1.6, age: 0.3, delay: 0, color: '#7CFC98', big: true },
   ];
   // Timestamped slightly in the past so the banner is mid-pop, not born.
   const clockNow = typeof game.time === 'number' ? game.time : 0;
@@ -96,7 +96,7 @@ export function poseDraft(game) {
   game.screen = 'draft';
   game.score = 3120;
   game.bout = 1;
-  game.draft = [RELICS[0], RELICS[3], RELICS[7]];
+  game.draft = [RELICS[0], RELICS[6], RELICS[10]]; // Tideglass, Golden Hand, Tide Anchor
   return game;
 }
 

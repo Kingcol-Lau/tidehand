@@ -39,8 +39,8 @@ function ladderSize(game) {
 
 // Footer that advertises the game's full size without covering play.
 function footerStrip(c) {
-  capsule(c, 204, 692, 872, 25, 'rgba(23,50,74,0.88)', 'rgba(255,230,109,0.55)');
-  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS · 12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY TIDES', 640, 705, 16.5, '#ffe66d');
+  capsule(c, 150, 686, 980, 27, 'rgba(23,50,74,0.88)', 'rgba(255,230,109,0.55)');
+  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS · 12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY TIDES', 640, 700, 15.5, '#ffe66d');
 }
 
 // Combo records arrive in several shapes; normalise to one shouty line.
@@ -310,7 +310,7 @@ export function renderBattle(c, game, ui = {}) {
   const spacing = 14;
   const rowWidth = handCards.length * cardW + Math.max(0, handCards.length - 1) * spacing;
   const rowLeft = (W - rowWidth) / 2;
-  const rowTop = 474;
+  const rowTop = 470;
   game._cardRects = [];
   handCards.forEach((card, idx) => {
     const cardX = rowLeft + idx * (cardW + spacing);
@@ -469,17 +469,19 @@ function particlesAndFloaters(c, game) {
 
 export const RELIC_GLYPHS = {
   tideglass: '◉', deeppocket: '▣', ironheart: '♥', secondwind: '≋', sharpeye: '◎',
-  emberward: '⛨', goldenhand: '✋', bloodtide: '♦', stormdeck: '⚡', mirrorcoin: '◐',
+  emberward: '♜', goldenhand: '☀', bloodtide: '♦', stormdeck: '⚡', mirrorcoin: '◐',
   tideanchor: '⚓', lastlantern: '✦', harborbell: '♩', saltward: '✚',
-  glasscompass: '✜', stormkettle: '♨',
+  glasscompass: '✜', stormkettle: '♨', brasslung: '♫', kelpwrap: '♣',
+  moonmilk: '☾', counterbell: '♪', tideforge: '⚒', lightfingers: '☞',
+  giantheart: '♡', seconddeal: '♠',
 };
 
 export function renderTitle(c, game) {
   drawRoom(c, 'Sunlit Pier', '#ff7a2f');
   suitWheel(c, game, 150, 40);
-  capsule(c, 792, 12, 452, 58, 'rgba(23,50,74,0.92)', 'rgba(255,230,109,0.7)');
-  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS', 1018, 32, 19, '#ffe66d');
-  text(c, '12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY', 1018, 56, 16.5, '#ffffff');
+  capsule(c, 748, 12, 496, 58, 'rgba(23,50,74,0.92)', 'rgba(255,230,109,0.7)');
+  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS', 996, 32, 18, '#ffe66d');
+  text(c, '12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY TIDES', 996, 56, 15.5, '#ffffff');
 
   // Wordmark with an offset shadow and a hand-drawn wave beneath.
   text(c, 'TIDEHAND', 644, 178, 116, 'rgba(10,30,26,0.55)');
@@ -520,26 +522,27 @@ export function renderTitle(c, game) {
   text(c, '▲ TIDE FEEDS EMBER: cost -1, +4', 640, 334, 16, '#7a3b12');
 
   c.fillStyle = 'rgba(40,16,0,0.30)';
-  rr(c, 494, 598, 300, 66, 20);
+  rr(c, 494, 592, 300, 62, 20);
   c.fill();
   c.fillStyle = '#b3001b';
-  rr(c, 490, 592, 300, 66, 20);
+  rr(c, 490, 586, 300, 62, 20);
   c.fill();
   const glow = 0.5 + 0.5 * Math.sin((game.time || 0) * 3.2);
   c.strokeStyle = glow > 0.5 ? '#ffe600' : '#ffffff';
   c.lineWidth = 4 + glow * 2;
-  rr(c, 490, 592, 300, 66, 20);
+  rr(c, 490, 586, 300, 62, 20);
   c.stroke();
-  text(c, '▶  PLAY  (Enter)', 640, 626, 32, '#ffffff');
-  game._playRect = { x: 490, y: 592, w: 300, h: 66 };
+  text(c, '▶  PLAY  (Enter)', 640, 618, 32, '#ffffff');
+  game._playRect = { x: 490, y: 586, w: 300, h: 62 };
 
-  capsule(c, 330, 664, 620, 28, 'rgba(23,50,74,0.92)', '#35b6ff');
-  text(c, 'D — DAILY TIDE (same ladder for everyone today)', 640, 679, 16.5, '#bfe9ff');
-  text(c, '① Read the intent   ② Counter its suit   ③ Ride the tide — then hand it to your enemy', 640, 708, 16.5, '#5c2e0e');
+  capsule(c, 240, 654, 800, 28, 'rgba(23,50,74,0.92)', '#35b6ff');
+  text(c, 'ENTER — 12-RIVAL LADDER   ·   D — DAILY TIDE (same ladder for everyone today)', 640, 669, 16, '#bfe9ff');
+  game._dailyRect = { x: 240, y: 654, w: 800, h: 28 };
+  text(c, '① Read the intent   ② Counter its suit   ③ Ride the tide — then hand it to your enemy', 640, 700, 16.5, '#5c2e0e');
 }
 
 export function renderDraft(c, game) {
-  drawRoom(c, TABLES[game.bout % TABLES.length], '#b78cff');
+  drawRoom(c, TABLES[(game.bout + 1) % TABLES.length], '#b78cff');
   text(c, 'BOUT WON!', 644, 138, 78, 'rgba(10,30,26,0.5)');
   text(c, 'BOUT WON!', 640, 132, 78, '#ffe66d');
   capsule(c, 372, 182, 536, 42, 'rgba(23,50,74,0.94)', '#b78cff');
@@ -600,6 +603,23 @@ export function renderDraft(c, game) {
     640, 600, 24, '#fffaf0');
   capsule(c, 390, 618, 500, 32, 'rgba(23,50,74,0.92)', '#ffe600');
   text(c, `${tableRule(game.bout + 1).name}: ${tableRule(game.bout + 1).text}`, 640, 635, 16, '#ffe66d');
+  // Twelve-rival ladder progress: gold = beaten, ring = next up.
+  capsule(c, 340, 656, 600, 28, 'rgba(23,50,74,0.92)', 'rgba(255,230,109,0.55)');
+  text(c, 'LADDER', 364, 671, 14, '#ffe66d', 'left');
+  for (let rung = 0; rung < ladderSize(game); rung++) {
+    const rungX = 472 + rung * 38;
+    c.fillStyle = rung <= game.bout ? '#f5b921' : 'rgba(255,250,240,0.25)';
+    c.beginPath();
+    c.arc(rungX, 670, 9, 0, Math.PI * 2);
+    c.fill();
+    if (rung === game.bout + 1) {
+      c.strokeStyle = '#ffe600';
+      c.lineWidth = 3;
+      c.beginPath();
+      c.arc(rungX, 670, 13, 0, Math.PI * 2);
+      c.stroke();
+    }
+  }
 }
 
 export function renderEnd(c, game, won) {

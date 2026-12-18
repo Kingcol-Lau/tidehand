@@ -20,13 +20,13 @@ table for both sides, so the order you play your hand is the game.
 The rival's next card is face-up as an **intent card**: play a suit
 that beats it and its power is halved (COUNTERED!). Read the intent,
 ride the tide, then hand the tide to your enemy on purpose. Chain
-ordered suit sequences to fire one of **8 combos** for bonus damage,
+ordered suit sequences to fire one of **12 combos** for bonus damage,
 block, cards or energy — the arpeggio tells you it landed. Win a
-bout, draft 1 of 3 relics (16 in all: Tideglass, Golden Hand, Blood
-Tide, Last Lantern…), and climb the full **12-rival ladder** across
-6 tables with rising skill and life (32 → 70 and beyond), from Pip
-the Dealer to Captain Undertow; beat the champion and keep climbing
-for score. Prefer a fair fight? The **daily tide** deals everyone the
+bout, draft 1 of 3 relics (24 in all: Tideglass, Golden Hand, Tide
+Anchor, Last Lantern…), and climb the full **12-rival ladder** across
+12 tables with rising skill and life (36 → 90), from Pip the Dealer
+through champion Captain Undertow (bout 6) to the First Dealer;
+take the title, then keep climbing the rematch half of the ladder. Prefer a fair fight? The **daily tide** deals everyone the
 same seed each day — 365 shared duels a year. Every card face is a
 painted suit scene (volcano, worldtree, constellation, wave curl)
 with rarity frames (common / rare / epic / crown); rivals have
@@ -36,14 +36,16 @@ played cards fly as ghost cards with trails and impact rings, the
 tide banner pulses and a TIDE → pill narrates every shift. Life
 totals, energy pips, block, score, relic icons, floating damage,
 particles and win / loss screens with a full stat wall are all on
-the table. Each of the 6 tables bends one rule (hot felt tide +6,
-counters cut to 1/3, deeper between-bout healing…), every rival has
-a play style (aggressive / defensive / trickster / tempo) telegraphed
-in the draft screen, and 16 relics reshape the run. First-bout coach
+the table. Each of the 12 tables bends one rule (hot felt tide +6,
+counters cut to 1/3 or 1/4, deeper between-bout healing, a deep-house
+tide +8 at the end…), every rival has a play style (aggressive /
+defensive / trickster / tempo) telegraphed in the draft screen, and
+24 relics reshape the run. First-bout coach
 hints teach the loop in three lines. Balance is simulation-tuned
-across five policies: greedy ~41%, tide-rider ~44%, counter-aware
-~38%, defensive ~29%, random ~6% champion rate — decisions matter,
-no single line dominates.
+across five policies (400 seeded runs each, in tests/run.mjs):
+greedy 41.8%, tide-rider 43.3%, counter-aware 37.8%, defensive
+27.3%, random 6.0% champion rate — decisions matter, no single line
+dominates.
 
 ## Run it
 
