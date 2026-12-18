@@ -33,6 +33,10 @@ export const COMBOS = [
   ['tripletide', 'TRIPLE TIDE', 'Play 3 tide cards in one turn: +3 block', { block: 3 }],
   ['fourwinds', 'FOUR WINDS', 'Play all 4 suits in one turn: draw 1, +150 score', { draw: 1, score: 150 }],
   ['aceundertow', 'ACE UNDERTOW', 'Play a tide ACE: draw 1 extra card', { draw: 1 }],
+  ['heavyturn', 'HEAVY TURN', 'Deal 30+ damage in one turn: +200 score', { score: 200 }],
+  ['longhand', 'LONG HAND', 'Play 4 cards in one turn: draw 1', { draw: 1 }],
+  ['crowncounter', 'CROWN COUNTER', 'Counter with a CROWN: heal 4', { heal: 4 }],
+  ['samewave', 'SAME WAVE', 'Play 2 cards of one suit in a row: +2 block', { block: 2 }],
 ].map(comboRow);
 
 export const comboById = (wanted) => COMBOS.find((entry) => entry.id === wanted);
@@ -53,6 +57,12 @@ export const MEDALS = [
   ['combo15', 'Combo Artist', 'Trigger 15 combos in one run'],
   ['damage300', 'Heavy Table', 'Deal 300 damage in one run'],
   ['crown3', 'Crown Collector', 'Play 3 CROWN cards in one run'],
+  ['ace5', 'Ace Hunter', 'Play 5 ACEs in one run'],
+  ['damage500', 'Table Breaker', 'Deal 500 damage in one run'],
+  ['combo25', 'Combo Sovereign', 'Trigger 25 combos in one run'],
+  ['counter40', 'Mind Reader', 'Counter 40 intents in one run'],
+  ['tide80', 'Living Current', 'Play 80 tide cards in one run'],
+  ['heavy40', 'One-Turn Storm', 'Deal 40 damage in a single turn'],
 ].map(medalRow);
 
 export const medalById = (wanted) => MEDALS.find((entry) => entry.id === wanted);
@@ -63,19 +73,22 @@ export const DAILY_TIDES = 365;
 
 const finishRow = ([id, label, extra, rim]) => ({ id, name: label, bonus: extra, frame: rim });
 
-// Every printed card also exists in two rarer finishes, so the 48 base
-// cards become 144 forms. Upgraded copies enter the player's deck as
+// Every printed card also exists in five rarer finishes, so the 48 base
+// cards become 288 forms. Upgraded copies enter the player's deck as
 // the ladder climbs; the rim colour is what the face renderer paints.
 export const FINISHES = [
   ['plain', 'Plain', 0, null],
   ['gilded', 'Gilded', 1, '#ffd700'],
   ['prismatic', 'Prismatic', 3, '#c77dff'],
+  ['abyssal', 'Abyssal', 3, '#118ab2'],
+  ['solar', 'Solar', 4, '#ff9f1c'],
+  ['voidtide', 'Voidtide', 5, '#7209b7'],
 ].map(finishRow);
 
 export const finishById = (wanted) =>
   FINISHES.find((entry) => entry.id === wanted) || FINISHES[0];
 
-export const CARD_FORMS = 144;
+export const CARD_FORMS = 288;
 
 export const suitById = (wanted) => SUITS.find((entry) => entry.id === wanted);
 
@@ -170,6 +183,14 @@ export const RELICS = [
   ['saltward', 'Salt Ward', 'Gain 3 block each turn'],
   ['glasscompass', 'Glass Compass', 'Countering also draws 1 card'],
   ['stormkettle', 'Storm Kettle', 'First tide card each turn +3 power'],
+  ['brasslung', 'Brass Lung', '+2 energy on the first turn of each bout'],
+  ['kelpwrap', 'Kelp Wrap', 'Start each bout with 12 block'],
+  ['moonmilk', 'Moon Milk', 'Heal 6 at each bout start'],
+  ['counterbell', 'Counter Bell', 'Countering scores +150 more'],
+  ['tideforge', 'Tide Forge', 'Tide cards +2 power'],
+  ['lightfingers', 'Light Fingers', 'Cards rank 3 or lower cost 1 less'],
+  ['giantheart', 'Giant Heart', '+12 max life, heal 12'],
+  ['seconddeal', 'Second Deal', 'Draw 1 extra card each turn'],
 ].map(relicRow);
 
 const rivalRow = ([label, epithet, health, cunning, tint, temperament]) => ({
@@ -184,18 +205,18 @@ const rivalRow = ([label, epithet, health, cunning, tint, temperament]) => ({
 // The ladder: six championship tables, then six harder rematches for
 // anyone who keeps climbing after taking the title.
 export const RIVALS = [
-  ['Pip the Dealer', 'First Table', 32, 0.2, '#ffd166', 'tempo'],
-  ['Madame Ripple', 'Wave Reader', 39, 0.35, '#35b6ff', 'trickster'],
-  ['Old Cinder', 'Forge Gambler', 46, 0.45, '#ff7a2f', 'aggressive'],
-  ['Sister Fern', 'Grove Keeper', 52, 0.55, '#3ecf6e', 'defensive'],
-  ['The Cartographer', 'Star Chartist', 61, 0.65, '#b78cff', 'trickster'],
-  ['Captain Undertow', 'Deep Table', 70, 0.72, '#2ec4b6', 'aggressive'],
-  ['Vex Marlowe', 'Mirror Shark', 48, 0.8, '#ef476f', 'trickster'],
-  ['The Tide Widow', 'Final Table', 54, 0.9, '#f4f1de', 'defensive'],
-  ['Grandmaster Sable', 'Champion', 60, 1.0, '#ffd700', 'aggressive'],
-  ['Echo of Sable', 'Rematch', 66, 1.0, '#c0c0c0', 'trickster'],
-  ['The House', 'House Rules', 72, 1.0, '#ffffff', 'defensive'],
-  ['First Dealer', 'Origin', 80, 1.0, '#ffe29a', 'aggressive'],
+  ['Pip the Dealer', 'First Table', 36, 0.2, '#ffd166', 'tempo'],
+  ['Madame Ripple', 'Wave Reader', 44, 0.35, '#35b6ff', 'trickster'],
+  ['Old Cinder', 'Forge Gambler', 52, 0.45, '#ff7a2f', 'aggressive'],
+  ['Sister Fern', 'Grove Keeper', 58, 0.55, '#3ecf6e', 'defensive'],
+  ['The Cartographer', 'Star Chartist', 68, 0.65, '#b78cff', 'trickster'],
+  ['Captain Undertow', 'Deep Table', 78, 0.72, '#2ec4b6', 'aggressive'],
+  ['Vex Marlowe', 'Mirror Shark', 54, 0.8, '#ef476f', 'trickster'],
+  ['The Tide Widow', 'Final Table', 60, 0.9, '#f4f1de', 'defensive'],
+  ['Grandmaster Sable', 'Champion', 67, 1.0, '#ffd700', 'aggressive'],
+  ['Echo of Sable', 'Rematch', 74, 1.0, '#c0c0c0', 'trickster'],
+  ['The House', 'House Rules', 81, 1.0, '#ffffff', 'defensive'],
+  ['First Dealer', 'Origin', 90, 1.0, '#ffe29a', 'aggressive'],
 ].map(rivalRow);
 
 export const TABLES = [
@@ -205,6 +226,12 @@ export const TABLES = [
   'Star Observatory',
   'Moonsea Deck',
   'Golden Vault',
+  'Brass Observatory',
+  'Kelp Cathedral',
+  'Ashen Casino',
+  'Mirror Lagoon',
+  'Storm Balcony',
+  'Voidtide Vault',
 ];
 
 const houseRow = ([label, blurb, surge, cut, mending]) => ({
@@ -223,9 +250,15 @@ export const TABLE_RULES = [
   ['Star Observatory', 'Clear sight: counters cut to 1/3', 4, 1 / 3, 6],
   ['Moonsea Deck', 'Spring tide: bonus +5, heal 4', 5, 0.5, 4],
   ['Golden Vault', 'House table: bonus +6, counters 1/3', 6, 1 / 3, 6],
+  ['Brass Observatory', 'High lens: tide bonus +5, heal 8', 5, 0.5, 8],
+  ['Kelp Cathedral', 'Still water: heal 12 between bouts', 4, 0.5, 12],
+  ['Ashen Casino', 'Hot ash: tide bonus +7, heal 2', 7, 0.5, 2],
+  ['Mirror Lagoon', 'Glass tide: counters cut to 1/4', 4, 0.25, 6],
+  ['Storm Balcony', 'Crosswind: bonus +6, heal 8', 6, 0.5, 8],
+  ['Voidtide Vault', 'Deep house: bonus +8, counters 1/3', 8, 1 / 3, 4],
 ].map(houseRow);
 
 export function tableRule(bout) {
-  const slot = Math.min(bout, TABLE_RULES.length - 1);
+  const slot = ((bout % TABLE_RULES.length) + TABLE_RULES.length) % TABLE_RULES.length;
   return TABLE_RULES[slot];
 }

@@ -154,6 +154,12 @@ export function earnedMedals(g) {
     combo15: tally.combos >= 15,
     damage300: tally.damage >= 300,
     crown3: tally.crowns >= 3,
+    ace5: tally.aces >= 5,
+    damage500: tally.damage >= 500,
+    combo25: tally.combos >= 25,
+    counter40: tally.counters >= 40,
+    tide80: tally.tidePlays >= 80,
+    heavy40: tally.maxTurnDamage >= 40,
   };
   return MEDALS.filter((medal) => qualified[medal.id]);
 }
@@ -231,14 +237,18 @@ export function startBout(g) {
   // climbs: gilded copies early on, prismatic ones near the top.
   for (const card of g.player.deck) {
     const roll = g.rng();
-    if (g.bout >= 5 && roll < 0.10) card.finish = 'prismatic';
+    if (g.bout >= 9 && roll < 0.02) card.finish = 'voidtide';
+    else if (g.bout >= 7 && roll < 0.05) card.finish = 'solar';
+    else if (g.bout >= 6 && roll < 0.08) card.finish = 'abyssal';
+    else if (g.bout >= 5 && roll < 0.12) card.finish = 'prismatic';
     else if (g.bout >= 2 && roll < 0.30) card.finish = 'gilded';
     else card.finish = 'plain';
   }
   g.player.discard = [];
   g.player.hand = [];
-  g.player.block = hasRelic(g, 'emberward') ? 8 : 0;
+  g.player.block = (hasRelic(g, 'emberward') ? 8 : 0) + (hasRelic(g, 'kelpwrap') ? 12 : 0);
   if (hasRelic(g, 'harborbell')) mend(g, 4);
+  if (hasRelic(g, 'moonmilk')) mend(g, 6);
   g.tookDamageThisBout = false;
   g.boutStartHp = g.player.hp;
   g.tide = ['ember', 'wave', 'leaf', 'star'][g.bout % 4];
@@ -257,7 +267,7 @@ export function startPlayerTurn(g, first = false) {
   const hero = g.player;
   hero.discard.push(...hero.hand);
   hero.hand = [];
-  hero.energy = 3 + (hasRelic(g, 'secondwind') ? 1 : 0);
+  hero.energy = 3 + (hasRelic(g, 'secondwind') ? 1 : 0) + (first && hasRelic(g, 'brasslung') ? 2 : 0);
   hero.block = first ? hero.block : 0;
   g.cardsPlayedThisTurn = 0;
   g.countered = false;
@@ -267,8 +277,9 @@ export function startPlayerTurn(g, first = false) {
   g.tidePlaysThisTurn = 0;
   g.combosThisTurn = [];
   g.turnDamage = 0;
+  g.lastSuitThisTurn = null;
   if (!first && hasRelic(g, 'saltward')) hero.block += 3;
-  dealInto(g, hero, hasRelic(g, 'deeppocket') ? 6 : 5);
+  dealInto(g, hero, (hasRelic(g, 'deeppocket') ? 6 : 5) + (hasRelic(g, 'seconddeal') ? 1 : 0));
   g.intent = chooseIntent(g);
   g.intentAnim = 0;
   g.dealAnim = 0;
@@ -278,7 +289,9 @@ export function startPlayerTurn(g, first = false) {
 
 export function cardCost(g, card) {
   const freeOpener = hasRelic(g, 'goldenhand') && g.cardsPlayedThisTurn === 0;
-  return freeOpener ? 0 : tideCost(card, g.tide);
+  if (freeOpener) return 0;
+  const light = hasRelic(g, 'lightfingers') && card.rank <= 3 ? 1 : 0;
+  return Math.max(0, tideCost(card, g.tide) - light);
 }
 
 export function tideBonus(g) {
@@ -291,6 +304,7 @@ export function cardPower(g, card) {
   if (hasRelic(g, 'stormdeck')) strength += 1;
   if (card.suit === g.tide) {
     strength += tideBonus(g);
+    if (hasRelic(g, 'tideforge')) strength += 2;
     if (hasRelic(g, 'stormkettle') && !g.kettleUsed) strength += 3;
   }
   return strength;
@@ -364,6 +378,8 @@ export function playCard(g, index) {
     g.tidePlaysThisTurn += 1;
   }
   if (answersIntent) g.countersThisTurn += 1;
+  const sameSuitStreak = g.lastSuitThisTurn === card.suit;
+  g.lastSuitThisTurn = card.suit;
   if (!g.suitsPlayedThisTurn.includes(card.suit)) {
     g.suitsPlayedThisTurn.push(card.suit);
   }
@@ -394,6 +410,7 @@ export function playCard(g, index) {
     });
     if (hasRelic(g, 'bloodtide')) mend(g, 2);
     if (hasRelic(g, 'glasscompass')) dealInto(g, hero, 1);
+    if (hasRelic(g, 'counterbell')) g.score += 150;
   }
   const counteredNow = g.stats.counters > countersBefore;
 
@@ -458,6 +475,26 @@ export function playCard(g, index) {
     dealInto(g, hero, comboById('fourwinds').draw);
     g.score += comboById('fourwinds').score;
     combos.push('FOUR WINDS');
+  }
+  if (rivalStanding && g.turnDamage >= 30 &&
+      announceCombo(g, 'heavyturn', { x: 640, y: 225, color: '#ff9f1c', delay: 0.7, oncePerTurn: true })) {
+    g.score += comboById('heavyturn').score;
+    combos.push('HEAVY TURN');
+  }
+  if (rivalStanding && g.cardsPlayedThisTurn >= 4 &&
+      announceCombo(g, 'longhand', { x: 380, y: 255, color: '#bfe9ff', delay: 0.74, oncePerTurn: true })) {
+    dealInto(g, hero, comboById('longhand').draw);
+    combos.push('LONG HAND');
+  }
+  if (answersIntent && card.rank === 12 &&
+      announceCombo(g, 'crowncounter', { x: 900, y: 255, color: '#ffd700', delay: 0.78 })) {
+    mend(g, comboById('crowncounter').heal);
+    combos.push('CROWN COUNTER');
+  }
+  if (rivalStanding && sameSuitStreak &&
+      announceCombo(g, 'samewave', { x: 640, y: 330, color: '#35b6ff', delay: 0.82, oncePerTurn: true })) {
+    hero.block += comboById('samewave').block;
+    combos.push('SAME WAVE');
   }
   if (!rivalStanding && card.rank === 12 &&
       announceCombo(g, 'crownfall', { x: 640, y: 240, color: '#ffd700', delay: 0.4 })) {
@@ -633,6 +670,10 @@ export function pickRelic(g, index) {
   const relic = g.draft[index];
   if (!relic) return { ok: false };
   g.relics.push(relic);
+  if (relic.id === 'giantheart') {
+    g.player.maxHp += 12;
+    mend(g, 12);
+  }
   if (relic.id === 'ironheart') {
     g.player.maxHp += 8;
     mend(g, 8);

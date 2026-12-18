@@ -40,7 +40,7 @@ function ladderSize(game) {
 // Footer that advertises the game's full size without covering play.
 function footerStrip(c) {
   capsule(c, 204, 692, 872, 25, 'rgba(23,50,74,0.88)', 'rgba(255,230,109,0.55)');
-  text(c, '144 CARD FORMS · 12 RIVALS · 16 RELICS · 6 TABLES · 8 COMBOS · 365 DAILY TIDES', 640, 705, 16.5, '#ffe66d');
+  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS · 12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY TIDES', 640, 705, 16.5, '#ffe66d');
 }
 
 // Combo records arrive in several shapes; normalise to one shouty line.
@@ -478,8 +478,8 @@ export function renderTitle(c, game) {
   drawRoom(c, 'Sunlit Pier', '#ff7a2f');
   suitWheel(c, game, 150, 40);
   capsule(c, 792, 12, 452, 58, 'rgba(23,50,74,0.92)', 'rgba(255,230,109,0.7)');
-  text(c, '144 CARD FORMS · 12 RIVALS · 16 RELICS', 1018, 32, 19, '#ffe66d');
-  text(c, '6 TABLES · 8 COMBOS · 365 DAILY TIDES', 1018, 56, 16.5, '#ffffff');
+  text(c, '288 CARD FORMS · 12 RIVALS · 24 RELICS', 1018, 32, 19, '#ffe66d');
+  text(c, '12 TABLES · 12 COMBOS · 18 MEDALS · 365 DAILY', 1018, 56, 16.5, '#ffffff');
 
   // Wordmark with an offset shadow and a hand-drawn wave beneath.
   text(c, 'TIDEHAND', 644, 178, 116, 'rgba(10,30,26,0.55)');

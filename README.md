@@ -7,7 +7,7 @@
 Entry for the make.fun bounty: https://make.fun/bounty/best-card-game-20261218-0000
 
 **TIDEHAND — every card you play feeds the tide to the suit that beats
-yours. 144 card forms (48 cards in plain/gilded/prismatic finishes), 4 suits, 12 rivals, 16 relics, 6 tables, 8 combos,
+yours. 288 card forms (48 cards x 6 finishes), 4 suits, 12 rivals, 24 relics, 12 tables, 12 combos, 18 medals,
 365 daily tides, 1 champion.**
 
 A 1v1 card duel on a sunlit table. Four suits chase each other in a

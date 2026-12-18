@@ -15,11 +15,11 @@ function ok(cond, name) { if (cond) { pass++; } else { fail++; console.log('FAIL
 const deck = buildDeck();
 ok(deck.length === 48, '48 cards');
 ok(new Set(deck.map((c) => c.id)).size === 48, 'unique cards');
-ok(SUITS.length === 4 && RELICS.length === 16 && RIVALS.length === 12, '4 suits 16 relics 12 rivals');
+ok(SUITS.length === 4 && RELICS.length === 24 && RIVALS.length === 12, '4 suits 24 relics 12 rivals');
 for (const s of SUITS) ok(counters(suitThatBeats(s.id), s.id), `cycle beats ${s.id}`);
-ok(COMBOS.length === 8, '8 named combos');
-ok(MEDALS.length === 12, '12 medals');
-ok(TABLE_RULES.length === 6 && tableRule(1).tideBonus === 6 && tableRule(3).counterCut < 0.5, 'table rules bend tide/counter');
+ok(COMBOS.length === 12, '12 named combos');
+ok(MEDALS.length === 18, '18 medals');
+ok(TABLE_RULES.length === 12 && tableRule(1).tideBonus === 6 && tableRule(3).counterCut < 0.5, 'table rules bend tide/counter');
 ok(RIVALS.every((r) => r.style), 'every rival has a play style');
 
 // --- deal + readable intent ---
@@ -173,6 +173,21 @@ function policyTurn(g, policy, rng) {
     playCard(g, best);
   }
   if (g.screen === 'battle') endTurn(g);
+}
+// --- v2 catalogue: 288 forms, 24 relics, 12 tables/combos, 18 medals ---
+ok(tableRule(12).name === tableRule(0).name && tableRule(11).tideBonus === 8, '12 tables cycle with deep-house rule');
+{
+  const g = newGame(777); g.relics = RELICS.filter((r) => ['kelpwrap','moonmilk','brasslung','seconddeal'].includes(r.id));
+  g.player.hp = 20; startBout(g);
+  ok(g.player.block === 12 && g.player.hp === 26 && g.player.energy === 5 && g.player.hand.length === 6, 'new relics bend bout start');
+}
+{
+  const g = newGame(778); startBout(g);
+  g.player.energy = 9; g.intent = makeCard('leaf', 5);
+  g.player.hand = [makeCard('ember', 12), makeCard('ember', 2)];
+  const hpBefore = g.player.hp; g.player.hp = 20;
+  playCard(g, 0); playCard(g, 0);
+  ok(g.comboLog.includes('CROWN COUNTER') && g.comboLog.includes('SAME WAVE') && g.player.hp === 30, 'new combos fire');
 }
 const policyRates = {};
 for (const policy of ['random', 'greedy', 'counter', 'tide', 'defensive']) {
